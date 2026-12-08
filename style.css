@@ -218,6 +218,10 @@ header.hero p {
   cursor: pointer;
 }
 
+.btn:hover {
+  background-color: var(--accent-hover);
+}
+
 .callout {
   padding: 0.9rem 1rem;
   border-radius: 8px;
@@ -259,6 +263,11 @@ header.hero p {
   font-size: 0.78rem;
 }
 
+.copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 pre {
   padding: 0.95rem;
   overflow-x: auto;
@@ -266,6 +275,7 @@ pre {
   font-size: 0.86rem;
   line-height: 1.5;
   color: #e2e8f0;
+  white-space: pre-wrap;
 }
 
 table {
@@ -299,4 +309,20 @@ footer {
   color: var(--muted);
   font-size: 0.85rem;
   margin-top: 2rem;
+}
+
+footer a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  table {
+    display: block;
+    overflow-x: auto;
+  }
 }
