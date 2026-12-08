@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inicio | DevBlog.py</title>
+  <title>Inicio | Cristian Camilo García</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <nav>
     <div class="nav-container">
       <div class="nav-top">
-        <a href="index.html" class="logo">DevBlog.py</a>
+        <a href="index.html" class="logo">Cristian García</a>
         <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">☀️ Claro</button>
       </div>
       <ul class="nav-links">
         <li><a href="index.html" class="active">Inicio</a></li>
         <li><a href="articulo.html">Artículo</a></li>
-        <li><a href="python.html">Python</a></li>
-        <li><a href="til.html">Notas TIL</a></li>
-        <li><a href="recursos.html">Recursos</a></li>
-        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="python.html">Reflexiones</a></li>
+        <li><a href="til.html">Notas del día</a></li>
+        <li><a href="recursos.html">Recomendados</a></li>
+        <li><a href="proyectos.html">Metas y Proyectos</a></li>
         <li><a href="sobre-mi.html">Sobre mí</a></li>
       </ul>
     </div>
@@ -27,60 +27,60 @@
 
   <div class="container">
     <header class="hero">
-      <h1>Desarrollo, Python y Automatización</h1>
-      <p>Bitácora técnica personal en GitHub Pages con guías prácticas, scripts de Python y notas de programación.</p>
+      <h1>Reflexiones, Aprendizajes y Día a Día</h1>
+      <p>Bitácora personal de Cristian Camilo García Cárdenas: un espacio para compartir ideas, experiencias, proyectos y lo que voy descubriendo en el camino.</p>
     </header>
 
-    <input type="text" id="search-input" class="search-input" onkeyup="filtrarContenido()" placeholder="Buscar artículos (Python, SQLite, API, Git)..." />
+    <input type="text" id="search-input" class="search-input" onkeyup="filtrarContenido()" placeholder="Buscar publicaciones (hábitos, reflexiones, proyectos, aprendizajes)..." />
 
     <div class="filter-group">
       <button class="filter-btn active" onclick="filtrarCategoria('todos', this)">Todos</button>
-      <button class="filter-btn" onclick="filtrarCategoria('python', this)">Python</button>
-      <button class="filter-btn" onclick="filtrarCategoria('datos', this)">Datos</button>
-      <button class="filter-btn" onclick="filtrarCategoria('git', this)">Git</button>
+      <button class="filter-btn" onclick="filtrarCategoria('python', this)">Reflexiones</button>
+      <button class="filter-btn" onclick="filtrarCategoria('datos', this)">Proyectos</button>
+      <button class="filter-btn" onclick="filtrarCategoria('git', this)">Aprendizajes</button>
     </div>
 
     <main>
       <article class="card searchable-item" data-category="python">
-        <span class="meta">8 de diciembre de 2026 · Guía Completa</span>
-        <h2>Arquitectura limpia en Python: De un script suelto a un paquete profesional</h2>
-        <p>Aprende a dividir tu código en módulos, usar dataclasses y evitar errores frecuentes al escalar proyectos.</p>
+        <span class="meta">8 de diciembre de 2026 · Desarrollo Personal</span>
+        <h2>Organizar la mente y los días: De rutinas improvisadas a hábitos con propósito</h2>
+        <p>Cómo estructurar tus prioridades, registrar tus aprendizajes diarios y mantener el enfoque en lo que realmente importa.</p>
         <div>
-          <span class="tag">Python 3.12</span>
-          <span class="tag">Clean Code</span>
+          <span class="tag">Hábitos</span>
+          <span class="tag">Productividad</span>
         </div>
         <br />
         <a href="articulo.html" class="btn">Leer artículo completo →</a>
       </article>
 
       <article class="card searchable-item" data-category="datos">
-        <span class="meta">3 de diciembre de 2026 · Ingeniería de Datos</span>
-        <h2>Pipelines ETL locales con Python y SQLite sin duplicados</h2>
-        <p>Extracción de datos desde APIs REST, validación de registros y almacenamiento local en SQLite.</p>
+        <span class="meta">3 de diciembre de 2026 · Ideas y Experiencias</span>
+        <h2>Lo que he aprendido construyendo mis propios proyectos desde cero</h2>
+        <p>Reflexiones honestas sobre la constancia, superar bloqueos y disfrutar el proceso mientras se avanza paso a paso.</p>
         <div>
-          <span class="tag">SQLite</span>
-          <span class="tag">ETL</span>
+          <span class="tag">Crecimiento</span>
+          <span class="tag">Experiencias</span>
         </div>
         <br />
-        <a href="python.html" class="btn">Ver código Python →</a>
+        <a href="python.html" class="btn">Leer reflexiones →</a>
       </article>
 
       <article class="card searchable-item" data-category="git">
         <span class="meta">29 de noviembre de 2026 · Apuntes</span>
-        <h2>Trucos rápidos de Python, terminal y Git</h2>
-        <p>Colección de notas cortas y soluciones de una sola línea en la sección Today I Learned.</p>
+        <h2>Pequeños descubrimientos y notas del día a día</h2>
+        <p>Colección de ideas cortas, frases, libros y aprendizajes cotidianos que vale la pena guardar y compartir.</p>
         <div>
-          <span class="tag">Git</span>
-          <span class="tag">TIL</span>
+          <span class="tag">Día a día</span>
+          <span class="tag">Notas</span>
         </div>
         <br />
-        <a href="til.html" class="btn">Ver Notas TIL →</a>
+        <a href="til.html" class="btn">Ver Notas del día →</a>
       </article>
     </main>
   </div>
 
   <footer>
-    <p>© 2026 [Tu Nombre] · Blog Personal en GitHub Pages</p>
+    <p>© 2026 Cristian Camilo García Cárdenas · <a href="https://instagram.com" target="_blank" style="color:var(--accent);">Instagram</a> · Blog Personal</p>
   </footer>
   <script src="app.js"></script>
 </body>
