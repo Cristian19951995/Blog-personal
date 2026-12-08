@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitectura limpia en Python | DevBlog.py</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">DevBlog.py</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="articulo.html" class="active">Artículo Destacado</a></li>
+          <li><a href="python.html">Python</a></li>
+          <li><a href="recursos.html">Recursos</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="sobre-mi.html">Sobre mí</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">☀️ Modo Claro</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <span class="meta">Publicado el 8 de diciembre de 2026 · Categoría: Python</span>
+      <h1>Arquitectura limpia en Python: De un script suelto a un paquete profesional</h1>
+      <p>Una guía práctica para estructurar repositorios escalables, fáciles de probar y listos para colaborar en GitHub.</p>
+    </header>
+
+    <section class="card">
+      <h3>Contenido del artículo</h3>
+      <ul class="styled-list">
+        <li><a href="#estructura" style="color:var(--accent);">1. Estructura recomendada de directorios</a></li>
+        <li><a href="#configuracion" style="color:var(--accent);">2. Separación de configuración y lógica</a></li>
+        <li><a href="#ejemplo-codigo" style="color:var(--accent);">3. Implementación práctica con Dataclasses</a></li>
+      </ul>
+
+      <h2 id="estructura">1. Estructura recomendada de directorios</h2>
+      <p>Cuando un script supera las 200 líneas, mezclar la lectura de archivos, las peticiones de red y las reglas de negocio dificulta cualquier cambio futuro. Una estructura limpia separa cada capa:</p>
+
+      <div class="code-wrapper">
+        <div class="code-header">
+          <span>Estructura de carpetas</span>
+          <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
+        </div>
+        <pre><code>mi_proyecto/
+├── src/
+│   ├── __init__.py
+│   ├── config.py
+│   ├── servicios.py
+│   └── modelos.py
+├── tests/
+│   └── test_servicios.py
+├── .env.example
+├── requirements.txt
+└── README.md</code></pre>
+      </div>
+
+      <div class="callout">
+        <strong>💡 Consejo clave:</strong>
+        Nunca subas archivos <code>.env</code> con contraseñas o llaves de API a tu repositorio público de GitHub. Añade <code>.env</code> dentro de tu archivo <code>.gitignore</code>.
+      </div>
+
+      <h2 id="configuracion">2. Separación de configuración y lógica</h2>
+      <p>Usa <code>dataclasses</code> junto con el módulo estándar <code>os</code> para validar desde el arranque que todas las variables necesarias estén presentes.</p>
+
+      <h2 id="ejemplo-codigo">3. Implementación práctica con Dataclasses</h2>
+      <div class="code-wrapper">
+        <div class="code-header">
+          <span>src/modelos.py</span>
+          <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
+        </div>
+        <pre><code>from dataclasses import dataclass, field
+from datetime import datetime
+
+@dataclass
+class ArticuloBlog:
+    titulo: str
+    autor: str
+    etiquetas: list[str] = field(default_factory=list)
+    fecha_creacion: str = field(default_factory=lambda: datetime.now().strftime("%Y-%m-%d"))
+
+    def resumen(self) -> str:
+        tags = ", ".join(self.etiquetas) if self.etiquetas else "Sin etiquetas"
+        return f"[{self.fecha_creacion}] {self.titulo} por {self.autor} ({tags})"
+
+if __name__ == "__main__":
+    post = ArticuloBlog(
+        titulo="Arquitectura limpia en Python",
+        autor="DevBlog",
+        etiquetas=["Python", "Clean Code"]
+    )
+    print(post.resumen())</code></pre>
+      </div>
+
+      <div class="callout warn">
+        <strong>⚠️ Evita valores mutables por defecto:</strong>
+        En Python nunca uses <code>etiquetas: list[str] = []</code> directamente dentro de una <code>dataclass</code>; utiliza siempre <code>field(default_factory=list)</code>.
+      </div>
+    </section>
+
+    <section class="card comment-box">
+      <h2>Notas y Comentarios</h2>
+      <p>Deja una nota o apunte rápido (se guarda localmente en tu navegador):</p>
+      <form onsubmit="agregarComentario(event)">
+        <input type="text" id="comment-author" class="search-input" placeholder="Tu nombre" style="margin-bottom:0.75rem; width:100%;" />
+        <textarea id="comment-text" rows="3" placeholder="Escribe tu comentario o duda sobre el código..."></textarea>
+        <button type="submit" class="btn">Publicar comentario</button>
+      </form>
+      <div id="comments-list" style="margin-top:1.5rem;"></div>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2026 [Tu Nombre] · <a href="index.html" style="color:var(--accent);">Volver al inicio</a></p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
