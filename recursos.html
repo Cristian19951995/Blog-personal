@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Recursos | DevBlog.py</title>
+  <title>Recomendados | Cristian Camilo García</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <nav>
     <div class="nav-container">
       <div class="nav-top">
-        <a href="index.html" class="logo">DevBlog.py</a>
+        <a href="index.html" class="logo">Cristian García</a>
         <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">☀️ Claro</button>
       </div>
       <ul class="nav-links">
         <li><a href="index.html">Inicio</a></li>
         <li><a href="articulo.html">Artículo</a></li>
-        <li><a href="python.html">Python</a></li>
-        <li><a href="til.html">Notas TIL</a></li>
-        <li><a href="recursos.html" class="active">Recursos</a></li>
-        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="python.html">Reflexiones</a></li>
+        <li><a href="til.html">Notas del día</a></li>
+        <li><a href="recursos.html" class="active">Recomendados</a></li>
+        <li><a href="proyectos.html">Metas y Proyectos</a></li>
         <li><a href="sobre-mi.html">Sobre mí</a></li>
       </ul>
     </div>
@@ -27,56 +27,56 @@
 
   <div class="container">
     <header class="hero">
-      <h1>Recursos y Cheatsheets</h1>
-      <p>Referencia rápida de comandos Git y entornos virtuales de Python.</p>
+      <h1>Recomendados y Herramientas</h1>
+      <p>Libros, hábitos y recursos que me han servido para organizar mejor mis días y aprender cosas nuevas.</p>
     </header>
 
     <section class="card">
-      <h2>Comandos esenciales de Git</h2>
+      <h2>Libros y lecturas que recomiendo</h2>
       <table>
         <thead>
           <tr>
-            <th>Comando</th>
-            <th>Descripción</th>
+            <th>Título / Recurso</th>
+            <th>Por qué vale la pena</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><code>git status</code></td>
-            <td>Muestra archivos nuevos o modificados.</td>
+            <td><code>Hábitos Atómicos</code></td>
+            <td>Explica cómo los pequeños cambios diarios generan grandes resultados con el tiempo.</td>
           </tr>
           <tr>
-            <td><code>git add .</code></td>
-            <td>Prepara todos los archivos para guardar.</td>
+            <td><code>El hombre en busca de sentido</code></td>
+            <td>Una lectura profunda sobre resiliencia, propósito y actitud frente a la vida.</td>
           </tr>
           <tr>
-            <td><code>git commit -m "msg"</code></td>
-            <td>Crea una versión guardada con mensaje.</td>
+            <td><code>Enfócate (Deep Work)</code></td>
+            <td>Claves prácticas para concentrarse sin distracciones en un mundo lleno de ruido.</td>
           </tr>
           <tr>
-            <td><code>git push origin main</code></td>
-            <td>Sube los cambios a GitHub Pages.</td>
+            <td><code>Diario personal</code></td>
+            <td>Escribir 10 minutos al día ayuda a aclarar la mente y ordenar prioridades.</td>
           </tr>
         </tbody>
       </table>
     </section>
 
     <section class="card">
-      <h2>Entornos virtuales en Python</h2>
+      <h2>Mi rutina matutina recomendada</h2>
       <div class="code-wrapper">
         <div class="code-header">
-          <span>Terminal</span>
+          <span>Checklist diario</span>
           <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
         </div>
-        <pre><code>python -m venv .venv
-source .venv/bin/activate
-pip freeze > requirements.txt</code></pre>
+        <pre><code>1. Tomar un vaso de agua al despertar.
+2. Evitar el celular durante los primeros 30 minutos.
+3. Escribir las 3 prioridades principales del día.</code></pre>
       </div>
     </section>
   </div>
 
   <footer>
-    <p>© 2026 [Tu Nombre] · Recursos Técnicos</p>
+    <p>© 2026 Cristian Camilo García Cárdenas · <a href="https://instagram.com" target="_blank" style="color:var(--accent);">Instagram</a> · Recomendados</p>
   </footer>
   <script src="app.js"></script>
 </body>
