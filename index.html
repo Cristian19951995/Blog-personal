@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicio | DevBlog.py</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <div class="nav-top">
+        <a href="index.html" class="logo">DevBlog.py</a>
+        <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">☀️ Claro</button>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Inicio</a></li>
+        <li><a href="articulo.html">Artículo</a></li>
+        <li><a href="python.html">Python</a></li>
+        <li><a href="til.html">Notas TIL</a></li>
+        <li><a href="recursos.html">Recursos</a></li>
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="sobre-mi.html">Sobre mí</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <h1>Desarrollo, Python y Automatización</h1>
+      <p>Bitácora técnica personal en GitHub Pages con guías prácticas, scripts de Python y notas de programación.</p>
+    </header>
+
+    <input type="text" id="search-input" class="search-input" onkeyup="filtrarContenido()" placeholder="Buscar artículos (Python, SQLite, API, Git)..." />
+
+    <div class="filter-group">
+      <button class="filter-btn active" onclick="filtrarCategoria('todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filtrarCategoria('python', this)">Python</button>
+      <button class="filter-btn" onclick="filtrarCategoria('datos', this)">Datos</button>
+      <button class="filter-btn" onclick="filtrarCategoria('git', this)">Git</button>
+    </div>
+
+    <main>
+      <article class="card searchable-item" data-category="python">
+        <span class="meta">8 de diciembre de 2026 · Guía Completa</span>
+        <h2>Arquitectura limpia en Python: De un script suelto a un paquete profesional</h2>
+        <p>Aprende a dividir tu código en módulos, usar dataclasses y evitar errores frecuentes al escalar proyectos.</p>
+        <div>
+          <span class="tag">Python 3.12</span>
+          <span class="tag">Clean Code</span>
+        </div>
+        <br />
+        <a href="articulo.html" class="btn">Leer artículo completo →</a>
+      </article>
+
+      <article class="card searchable-item" data-category="datos">
+        <span class="meta">3 de diciembre de 2026 · Ingeniería de Datos</span>
+        <h2>Pipelines ETL locales con Python y SQLite sin duplicados</h2>
+        <p>Extracción de datos desde APIs REST, validación de registros y almacenamiento local en SQLite.</p>
+        <div>
+          <span class="tag">SQLite</span>
+          <span class="tag">ETL</span>
+        </div>
+        <br />
+        <a href="python.html" class="btn">Ver código Python →</a>
+      </article>
+
+      <article class="card searchable-item" data-category="git">
+        <span class="meta">29 de noviembre de 2026 · Apuntes</span>
+        <h2>Trucos rápidos de Python, terminal y Git</h2>
+        <p>Colección de notas cortas y soluciones de una sola línea en la sección Today I Learned.</p>
+        <div>
+          <span class="tag">Git</span>
+          <span class="tag">TIL</span>
+        </div>
+        <br />
+        <a href="til.html" class="btn">Ver Notas TIL →</a>
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    <p>© 2026 [Tu Nombre] · Blog Personal en GitHub Pages</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
