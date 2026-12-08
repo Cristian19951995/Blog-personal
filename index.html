@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicio | DevBlog.py</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">DevBlog.py</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Inicio</a></li>
+          <li><a href="articulo.html">Artículo Destacado</a></li>
+          <li><a href="python.html">Python</a></li>
+          <li><a href="recursos.html">Recursos</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="sobre-mi.html">Sobre mí</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">☀️ Modo Claro</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <h1>Ingeniería de Software, Python y Automatización</h1>
+      <p>Bitácora técnica alojada en GitHub Pages. Explora guías paso a paso, scripts listos para producción, arquitectura de datos y notas de aprendizaje.</p>
+    </header>
+
+    <div class="search-bar">
+      <input type="text" id="search-input" class="search-input" onkeyup="filtrarContenido()" placeholder="Buscar artículos por palabra clave (ej. API, Pandas, Git, SQLite)..." />
+    </div>
+
+    <div class="filter-group">
+      <button class="filter-btn active" onclick="filtrarCategoria('todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filtrarCategoria('python', this)">Python</button>
+      <button class="filter-btn" onclick="filtrarCategoria('datos', this)">Datos</button>
+      <button class="filter-btn" onclick="filtrarCategoria('devops', this)">Git & Automatización</button>
+    </div>
+
+    <main>
+      <article class="card searchable-item" data-category="python">
+        <span class="meta">8 de diciembre de 2026 · Guía Completa · 8 min de lectura</span>
+        <h2>Arquitectura limpia en Python: De un script suelto a un paquete profesional</h2>
+        <p>Aprende cómo dividir un proyecto en módulos reutilizables, gestionar configuraciones con variables de entorno, aplicar tipado estático y escribir pruebas unitarias con <code>pytest</code>.</p>
+        <div>
+          <span class="tag">Python 3.12</span>
+          <span class="tag">Arquitectura</span>
+          <span class="tag">Pytest</span>
+        </div>
+        <br />
+        <a href="articulo.html" class="btn">Leer artículo completo →</a>
+      </article>
+
+      <article class="card searchable-item" data-category="datos">
+        <span class="meta">3 de diciembre de 2026 · Ingeniería de Datos</span>
+        <h2>Construcción de pipelines ETL resilientes con Python y SQLite</h2>
+        <p>Cómo extraer información de APIs públicas, validar esquemas, limpiar registros duplicados y almacenar históricos localmente sin depender de servidores externos.</p>
+        <div>
+          <span class="tag">ETL</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">JSON</span>
+        </div>
+        <br />
+        <a href="python.html#sqlite-etl" class="btn">Ver código del pipeline →</a>
+      </article>
+
+      <article class="card searchable-item" data-category="devops">
+        <span class="meta">27 de noviembre de 2026 · Flujo de Trabajo</span>
+        <h2>Automatización de este blog con Python y GitHub Actions</h2>
+        <p>Descubre cómo convertir archivos Markdown (<code>.md</code>) en páginas HTML estáticas usando un script propio en Python antes de hacer <code>git push</code>.</p>
+        <div>
+          <span class="tag">GitHub Pages</span>
+          <span class="tag">Markdown</span>
+          <span class="tag">Automatización</span>
+        </div>
+        <br />
+        <a href="recursos.html" class="btn">Ver flujo y comandos →</a>
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    <p>© 2026 [Tu Nombre] · Hecho con HTML, CSS, JS y Python en GitHub Pages</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
