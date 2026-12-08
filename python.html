@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scripts Python | DevBlog.py</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">DevBlog.py</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="articulo.html">Artículo Destacado</a></li>
+          <li><a href="python.html" class="active">Python</a></li>
+          <li><a href="recursos.html">Recursos</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="sobre-mi.html">Sobre mí</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">☀️ Modo Claro</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <h1>Laboratorio de Código Python</h1>
+      <p>Scripts reutilizables listos para copiar y ejecutar. Filtra por palabra clave para encontrar rápidamente lo que necesitas.</p>
+    </header>
+
+    <div class="search-bar">
+      <input type="text" id="search-input" class="search-input" onkeyup="filtrarContenido()" placeholder="Filtrar scripts (ej. sqlite, urllib, pathlib, tiempo)..." />
+    </div>
+
+    <section class="card searchable-item" id="sqlite-etl">
+      <span class="meta">Bases de Datos · SQLite</span>
+      <h2>1. Pipeline ETL: Guardar datos en SQLite sin duplicados</h2>
+      <p>Crea una base de datos local, define una tabla con clave única e inserta registros ignorando duplicados automáticamente.</p>
+
+      <div class="code-wrapper">
+        <div class="code-header">
+          <span>etl_sqlite.py</span>
+          <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
+        </div>
+        <pre><code>import sqlite3
+
+def inicializar_bd(nombre_bd: str = "blog_datos.db") -> sqlite3.Connection:
+    conn = sqlite3.connect(nombre_bd)
+    cursor = conn.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS articulos (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            slug TEXT UNIQUE NOT NULL,
+            titulo TEXT NOT NULL,
+            visitas INTEGER DEFAULT 0
+        )
+    """)
+    conn.commit()
+    return conn
+
+def guardar_articulos(conn: sqlite3.Connection, registros: list[tuple[str, str, int]]) -> None:
+    cursor = conn.cursor()
+    cursor.executemany("""
+        INSERT OR IGNORE INTO articulos (slug, titulo, visitas)
+        VALUES (?, ?, ?)
+    """, registros)
+    conn.commit()
+
+if __name__ == "__main__":
+    conexion = inicializar_bd()
+    datos_ejemplo = [
+        ("intro-python", "Introducción a Python 3.12", 150),
+        ("guia-git", "Comandos esenciales de Git", 320),
+        ("intro-python", "Introducción a Python 3.12", 150)  # Duplicado ignorado
+    ]
+    guardar_articulos(conexion, datos_ejemplo)
+
+    for fila in conexion.execute("SELECT id, slug, titulo, visitas FROM articulos"):
+        print(fila)
+    conexion.close()</code></pre>
+      </div>
+    </section>
+
+    <section class="card searchable-item" id="api-script">
+      <span class="meta">Redes · Librería Estándar</span>
+      <h2>2. Cliente HTTP seguro con urllib y manejo de errores</h2>
+      <p>Consulta cualquier endpoint JSON sin instalar librerías externas y exporta los resultados formateados.</p>
+
+      <div class="code-wrapper">
+        <div class="code-header">
+          <span>fetch_data.py</span>
+          <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
+        </div>
+        <pre><code>import json
+import urllib.request
+import urllib.error
+
+def obtener_json(url: str, timeout: int = 10) -> dict | list | None:
+    req = urllib.request.Request(url, headers={"User-Agent": "DevBlogPython/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except (urllib.error.HTTPError, urllib.error.URLError) as err:
+        print(f"Error al consultar {url}: {err}")
+        return None
+
+if __name__ == "__main__":
+    data = obtener_json("https://typicode.com")
+    if data:
+        print(json.dumps(data, indent=2, ensure_ascii=False))</code></pre>
+      </div>
+    </section>
+
+    <section class="card searchable-item">
+      <span class="meta">Sistema de Archivos · Pathlib</span>
+      <h2>3. Buscador recursivo de archivos grandes en disco</h2>
+      <p>Analiza cualquier carpeta y lista los archivos que superan un tamaño determinado en megabytes.</p>
+
+      <div class="code-wrapper">
+        <div class="code-header">
+          <span>auditar_espacio.py</span>
+          <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
+        </div>
+        <pre><code>from pathlib import Path
+
+def buscar_archivos_grandes(ruta: str, minimo_mb: float = 5.0) -> None:
+    base = Path(ruta)
+    limite_bytes = minimo_mb * 1024 * 1024
+
+    for archivo in base.rglob("*"):
+        if archivo.is_file():
+            tamano = archivo.stat().st_size
+            if tamano >= limite_bytes:
+                mb = tamano / (1024 * 1024)
+                print(f"{mb:6.2f} MB -> {archivo}")
+
+if __name__ == "__main__":
+    buscar_archivos_grandes(".", minimo_mb=1.0)</code></pre>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2026 [Tu Nombre] · Laboratorio Python</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
