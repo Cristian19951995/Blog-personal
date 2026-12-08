@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inicio | Cristian Camilo García</title>
+  <title>Artículo Destacado | Cristian Camilo García</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -14,8 +14,8 @@
         <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">☀️ Claro</button>
       </div>
       <ul class="nav-links">
-        <li><a href="index.html" class="active">Inicio</a></li>
-        <li><a href="articulo.html">Artículo</a></li>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="articulo.html" class="active">Artículo</a></li>
         <li><a href="python.html">Reflexiones</a></li>
         <li><a href="til.html">Notas del día</a></li>
         <li><a href="recursos.html">Recomendados</a></li>
@@ -27,60 +27,65 @@
 
   <div class="container">
     <header class="hero">
-      <h1>Reflexiones, Aprendizajes y Día a Día</h1>
-      <p>Bitácora personal de Cristian Camilo García Cárdenas: un espacio para compartir ideas, experiencias, proyectos y lo que voy descubriendo en el camino.</p>
+      <span class="meta">8 de diciembre de 2026 · Desarrollo Personal</span>
+      <h1>Organizar la mente y los días: De rutinas improvisadas a hábitos con propósito</h1>
+      <p>Cómo estructurar tus prioridades, registrar tus aprendizajes diarios y mantener el enfoque en lo que realmente importa.</p>
     </header>
 
-    <input type="text" id="search-input" class="search-input" onkeyup="filtrarContenido()" placeholder="Buscar publicaciones (hábitos, reflexiones, proyectos, aprendizajes)..." />
-
-    <div class="filter-group">
-      <button class="filter-btn active" onclick="filtrarCategoria('todos', this)">Todos</button>
-      <button class="filter-btn" onclick="filtrarCategoria('python', this)">Reflexiones</button>
-      <button class="filter-btn" onclick="filtrarCategoria('datos', this)">Proyectos</button>
-      <button class="filter-btn" onclick="filtrarCategoria('git', this)">Aprendizajes</button>
-    </div>
-
-    <main>
-      <article class="card searchable-item" data-category="python">
-        <span class="meta">8 de diciembre de 2026 · Desarrollo Personal</span>
-        <h2>Organizar la mente y los días: De rutinas improvisadas a hábitos con propósito</h2>
-        <p>Cómo estructurar tus prioridades, registrar tus aprendizajes diarios y mantener el enfoque en lo que realmente importa.</p>
-        <div>
-          <span class="tag">Hábitos</span>
-          <span class="tag">Productividad</span>
+    <article class="card">
+      <h2>1. Estructura recomendada para organizar tu semana</h2>
+      <div class="code-wrapper">
+        <div class="code-header">
+          <span>Mi sistema semanal</span>
+          <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
         </div>
-        <br />
-        <a href="articulo.html" class="btn">Leer artículo completo →</a>
-      </article>
+        <pre><code>mi_semana/
+├── prioridades/
+│   ├── metas_del_mes.txt
+│   ├── habitos_diarios.txt
+│   └── proyectos_personales.txt
+├── aprendizajes/
+│   └── notas_y_reflexiones.txt
+└── balance_semanal.txt</code></pre>
+      </div>
 
-      <article class="card searchable-item" data-category="datos">
-        <span class="meta">3 de diciembre de 2026 · Ideas y Experiencias</span>
-        <h2>Lo que he aprendido construyendo mis propios proyectos desde cero</h2>
-        <p>Reflexiones honestas sobre la constancia, superar bloqueos y disfrutar el proceso mientras se avanza paso a paso.</p>
-        <div>
-          <span class="tag">Crecimiento</span>
-          <span class="tag">Experiencias</span>
-        </div>
-        <br />
-        <a href="python.html" class="btn">Leer reflexiones →</a>
-      </article>
+      <h2>2. La regla de los tres objetivos diarios</h2>
+      <p>Intentar hacerlo todo al mismo tiempo suele terminar en desgaste. Definir solo <code>3 tareas clave</code> cada mañana mejora la claridad mental y la constancia:</p>
 
-      <article class="card searchable-item" data-category="git">
-        <span class="meta">29 de noviembre de 2026 · Apuntes</span>
-        <h2>Pequeños descubrimientos y notas del día a día</h2>
-        <p>Colección de ideas cortas, frases, libros y aprendizajes cotidianos que vale la pena guardar y compartir.</p>
-        <div>
-          <span class="tag">Día a día</span>
-          <span class="tag">Notas</span>
+      <div class="code-wrapper">
+        <div class="code-header">
+          <span>Plantilla de enfoque diario</span>
+          <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
         </div>
-        <br />
-        <a href="til.html" class="btn">Ver Notas del día →</a>
-      </article>
-    </main>
+        <pre><code>Fecha: 8 de diciembre de 2026
+Autor: Cristian Camilo García Cárdenas
+
+1. Prioridad principal: Avanzar en mi proyecto personal.
+2. Hábito clave: 30 minutos de lectura o aprendizaje nuevo.
+3. Bienestar: Desconectarme de pantallas antes de dormir.
+
+Reflexión del día:
+"La constancia en los pequeños pasos vale más que la intensidad de un solo día."</code></pre>
+      </div>
+
+      <div class="callout warn">
+        <strong>⚠️ Importante:</strong> Nunca llenes tu agenda sin dejar espacios de descanso; el equilibrio personal es la base para sostener cualquier proyecto a largo plazo.
+      </div>
+    </article>
+
+    <section class="card">
+      <h2>Comentarios</h2>
+      <form onsubmit="agregarComentario(event)">
+        <input type="text" id="comment-author" class="search-input" placeholder="Tu nombre" />
+        <textarea id="comment-text" class="search-input" rows="3" placeholder="Escribe tu comentario o reflexión..."></textarea>
+        <button type="submit" class="btn">Publicar comentario</button>
+      </form>
+      <div id="comments-list" style="margin-top:1rem;"></div>
+    </section>
   </div>
 
   <footer>
-    <p>© 2026 Cristian Camilo García Cárdenas · <a href="https://instagram.com" target="_blank" style="color:var(--accent);">Instagram</a> · Blog Personal</p>
+    <p>© 2026 Cristian Camilo García Cárdenas · <a href="https://instagram.com" target="_blank" style="color:var(--accent);">Instagram</a> · <a href="index.html" style="color:var(--accent);">Volver al inicio</a></p>
   </footer>
   <script src="app.js"></script>
 </body>
