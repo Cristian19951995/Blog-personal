@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Notas TIL | DevBlog.py</title>
+  <title>Notas del día | Cristian Camilo García</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <nav>
     <div class="nav-container">
       <div class="nav-top">
-        <a href="index.html" class="logo">DevBlog.py</a>
+        <a href="index.html" class="logo">Cristian García</a>
         <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">☀️ Claro</button>
       </div>
       <ul class="nav-links">
         <li><a href="index.html">Inicio</a></li>
         <li><a href="articulo.html">Artículo</a></li>
-        <li><a href="python.html">Python</a></li>
-        <li><a href="til.html" class="active">Notas TIL</a></li>
-        <li><a href="recursos.html">Recursos</a></li>
-        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="python.html">Reflexiones</a></li>
+        <li><a href="til.html" class="active">Notas del día</a></li>
+        <li><a href="recursos.html">Recomendados</a></li>
+        <li><a href="proyectos.html">Metas y Proyectos</a></li>
         <li><a href="sobre-mi.html">Sobre mí</a></li>
       </ul>
     </div>
@@ -27,58 +27,58 @@
 
   <div class="container">
     <header class="hero">
-      <h1>Today I Learned (TIL)</h1>
-      <p>Apuntes cortos, trucos de Python y comandos útiles del día a día.</p>
+      <h1>Notas del día (Lo que aprendí hoy)</h1>
+      <p>Apuntes breves, frases que me hacen pensar y pequeños descubrimientos cotidianos.</p>
     </header>
 
     <input type="text" id="search-input" class="search-input" onkeyup="filtrarContenido()" placeholder="Buscar en notas rápidas..." />
 
     <div class="grid">
       <article class="card searchable-item">
-        <span class="meta">Python 3.9+</span>
-        <h3>Unir diccionarios en una línea</h3>
+        <span class="meta">Aprendizaje · Enfoque</span>
+        <h3>La regla de los 2 minutos</h3>
         <div class="code-wrapper">
           <div class="code-header">
-            <span>Python</span>
+            <span>Idea rápida</span>
             <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
           </div>
-          <pre><code>a = {"tema": "oscuro", "idioma": "es"}
-b = {"tema": "claro"}
-config = a | b</code></pre>
+          <pre><code>Si una tarea toma menos de 2 minutos
+(responder un mensaje, ordenar el escritorio),
+hazla de inmediato en lugar de posponerla.</code></pre>
         </div>
       </article>
 
       <article class="card searchable-item">
-        <span class="meta">Terminal</span>
-        <h3>Servidor web local con Python</h3>
+        <span class="meta">Frase del día</span>
+        <h3>Sobre la constancia</h3>
         <div class="code-wrapper">
           <div class="code-header">
-            <span>Consola</span>
+            <span>Recordatorio</span>
             <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
           </div>
-          <pre><code>python -m http.server 8000</code></pre>
+          <pre><code>"No se trata de tener tiempo,
+se trata de hacer tiempo para lo importante."</code></pre>
         </div>
       </article>
 
       <article class="card searchable-item">
-        <span class="meta">Python</span>
-        <h3>Medir tiempo de ejecución</h3>
+        <span class="meta">Bienestar</span>
+        <h3>Descansar también es avanzar</h3>
         <div class="code-wrapper">
           <div class="code-header">
-            <span>Python</span>
+            <span>Nota personal</span>
             <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
           </div>
-          <pre><code>import time
-t0 = time.perf_counter()
-sum(range(1_000_000))
-print(f"{time.perf_counter() - t0:.4f}s")</code></pre>
+          <pre><code>Una mente agotada toma malas decisiones.
+Dormir bien y desconectarse un rato
+recarga la creatividad para el día siguiente.</code></pre>
         </div>
       </article>
     </div>
   </div>
 
   <footer>
-    <p>© 2026 [Tu Nombre] · Notas TIL</p>
+    <p>© 2026 Cristian Camilo García Cárdenas · <a href="https://instagram.com" target="_blank" style="color:var(--accent);">Instagram</a> · Notas del día</p>
   </footer>
   <script src="app.js"></script>
 </body>
