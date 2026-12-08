@@ -33,35 +33,44 @@ function copiarCodigo(boton) {
   });
 }
 
+let categoriaActual = "todos";
+
 function filtrarContenido() {
   const input = document.getElementById("search-input");
-  if (!input) return;
-  const q = input.value.toLowerCase().trim();
+  const q = input ? input.value.toLowerCase().trim() : "";
+
   document.querySelectorAll(".searchable-item").forEach(item => {
-    item.style.display = item.innerText.toLowerCase().includes(q) ? "block" : "none";
+    const coincideTexto = item.innerText.toLowerCase().includes(q);
+    const coincideCat =
+      categoriaActual === "todos" ||
+      !item.dataset.category ||
+      item.dataset.category === categoriaActual;
+
+    item.style.display = coincideTexto && coincideCat ? "block" : "none";
   });
 }
 
 function filtrarCategoria(cat, boton) {
+  categoriaActual = cat;
   document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
   boton.classList.add("active");
-  document.querySelectorAll(".searchable-item").forEach(item => {
-    item.style.display =
-      cat === "todos" || item.dataset.category === cat ? "block" : "none";
-  });
+  filtrarContenido();
 }
 
 function agregarComentario(e) {
   e.preventDefault();
-  const autor = document.getElementById("comment-author").value.trim() || "Visitante";
-  const texto = document.getElementById("comment-text").value.trim();
+  const autorInput = document.getElementById("comment-author");
+  const textoInput = document.getElementById("comment-text");
+
+  const autor = autorInput.value.trim() || "Visitante";
+  const texto = textoInput.value.trim();
   if (!texto) return;
 
   const lista = JSON.parse(localStorage.getItem("blog-comments") || "[]");
-  lista.unshift({ autor, texto, fecha: new Date().toLocaleDateString("es-ES") });
+  lista.unshift({ autor, texto, fecha: new Date().toLocaleDateString("es-CO") });
   localStorage.setItem("blog-comments", JSON.stringify(lista));
 
-  document.getElementById("comment-text").value = "";
+  textoInput.value = "";
   cargarComentarios();
 }
 
@@ -69,7 +78,32 @@ function cargarComentarios() {
   const box = document.getElementById("comments-list");
   if (!box) return;
   const lista = JSON.parse(localStorage.getItem("blog-comments") || "[]");
-  box.innerHTML = lista.length
-    ? lista.map(c => `<div style="border-top:1px solid var(--border);padding:0.75rem 0;"><strong>${c.autor}</strong> <small style="color:var(--muted)">· ${c.fecha}</small><p style="margin-top:0.3rem">${c.texto}</p></div>`).join("")
-    : "<p style='color:var(--muted)'>Aún no hay comentarios. ¡Escribe el primero!</p>";
+  box.innerHTML = "";
+
+  if (!lista.length) {
+    box.innerHTML = "<p style='color:var(--muted)'>Aún no hay comentarios. ¡Escribe el primero!</p>";
+    return;
+  }
+
+  lista.forEach(c => {
+    const div = document.createElement("div");
+    div.style.borderTop = "1px solid var(--border)";
+    div.style.padding = "0.75rem 0";
+
+    const strong = document.createElement("strong");
+    strong.textContent = c.autor;
+
+    const small = document.createElement("small");
+    small.style.color = "var(--muted)";
+    small.textContent = ` · ${c.fecha}`;
+
+    const p = document.createElement("p");
+    p.style.marginTop = "0.3rem";
+    p.textContent = c.texto;
+
+    div.appendChild(strong);
+    div.appendChild(small);
+    div.appendChild(p);
+    box.appendChild(div);
+  });
 }
