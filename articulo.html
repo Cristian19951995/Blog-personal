@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artículo Destacado | DevBlog.py</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <div class="nav-top">
+        <a href="index.html" class="logo">DevBlog.py</a>
+        <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">☀️ Claro</button>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="articulo.html" class="active">Artículo</a></li>
+        <li><a href="python.html">Python</a></li>
+        <li><a href="til.html">Notas TIL</a></li>
+        <li><a href="recursos.html">Recursos</a></li>
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="sobre-mi.html">Sobre mí</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <span class="meta">8 de diciembre de 2026 · Python</span>
+      <h1>Arquitectura limpia en Python: De un script suelto a un paquete profesional</h1>
+      <p>Cómo organizar carpetas, modelar datos con dataclasses y mantener proyectos escalables.</p>
+    </header>
+
+    <article class="card">
+      <h2>1. Estructura recomendada de carpetas</h2>
+      <div class="code-wrapper">
+        <div class="code-header">
+          <span>Estructura</span>
+          <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
+        </div>
+        <pre><code>mi_proyecto/
+├── src/
+│   ├── __init__.py
+│   ├── config.py
+│   └── modelos.py
+├── tests/
+│   └── test_modelos.py
+└── requirements.txt</code></pre>
+      </div>
+
+      <h2>2. Modelos limpios con Dataclasses</h2>
+      <p>Las <code>dataclasses</code> evitan escribir constructores repetitivos y mejoran la lectura del código:</p>
+
+      <div class="code-wrapper">
+        <div class="code-header">
+          <span>src/modelos.py</span>
+          <button class="copy-btn" onclick="copiarCodigo(this)">Copiar</button>
+        </div>
+        <pre><code>from dataclasses import dataclass, field
+from datetime import datetime
+
+@dataclass
+class ArticuloBlog:
+    titulo: str
+    autor: str
+    etiquetas: list[str] = field(default_factory=list)
+    fecha: str = field(default_factory=lambda: datetime.now().strftime("%Y-%m-%d"))
+
+    def resumen(self) -> str:
+        tags = ", ".join(self.etiquetas) if self.etiquetas else "General"
+        return f"[{self.fecha}] {self.titulo} - {self.autor} ({tags})"
+
+if __name__ == "__main__":
+    post = ArticuloBlog("Arquitectura en Python", "DevBlog", ["Python", "CleanCode"])
+    print(post.resumen())</code></pre>
+      </div>
+
+      <div class="callout warn">
+        <strong>⚠️ Importante:</strong> Nunca asignes una lista vacía <code>[]</code> directamente como valor por defecto en una dataclass; usa siempre <code>field(default_factory=list)</code>.
+      </div>
+    </article>
+
+    <section class="card">
+      <h2>Comentarios</h2>
+      <form onsubmit="agregarComentario(event)">
+        <input type="text" id="comment-author" class="search-input" placeholder="Tu nombre" />
+        <textarea id="comment-text" class="search-input" rows="3" placeholder="Escribe tu comentario o apunte..."></textarea>
+        <button type="submit" class="btn">Publicar comentario</button>
+      </form>
+      <div id="comments-list" style="margin-top:1rem;"></div>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2026 [Tu Nombre] · <a href="index.html" style="color:var(--accent);">Volver al inicio</a></p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
